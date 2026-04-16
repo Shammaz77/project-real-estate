@@ -1,0 +1,53 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Packages collection - read allowed for everyone, write only for authenticated users
+    match /packages/{packageId} {
+      allow read: if true;
+      allow create, update, delete: if request.auth != null;
+    }
+
+    // Activities collection - read allowed for everyone, write only for authenticated users
+    match /activities/{activityId} {
+      allow read: if true;
+      allow create, update, delete: if request.auth != null;
+    }
+
+    // Team collection - read allowed for everyone, write only for authenticated users
+    match /team/{teamId} {
+      allow read: if true;
+      allow create, update, delete: if request.auth != null;
+    }
+
+    // Activities List collection - read allowed for everyone, write only for authenticated users
+    match /activitiesList/{activityId} {
+      allow read: if true;
+      allow create, update, delete: if request.auth != null;
+    }
+
+    // Holiday Packages collection - read allowed for everyone, write only for authenticated users
+    match /holidayPackages/{packageId} {
+      allow read: if true;
+      allow create, update, delete: if request.auth != null;
+    }
+
+    // Visa Services collection - read allowed for everyone, write only for authenticated users
+    match /visaServices/{serviceId} {
+      allow read: if true;
+      allow create, update, delete: if request.auth != null;
+    }
+
+    // Flight Bookings collection - read allowed for everyone, write only for authenticated users
+    match /flightBookings/{bookingId} {
+      allow read: if true;
+      allow create, update, delete: if request.auth != null;
+    }
+
+    // Resort & Cruise collection - read allowed for everyone, write only for authenticated users
+    match /resortCruises/{itemId} {
+      allow read: if true;
+      allow create, update, delete: if request.auth != null;
+    }
+  }
+}
